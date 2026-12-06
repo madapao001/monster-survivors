@@ -1,0 +1,438 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ChatGPT UID 在线提取工具：从 Session 一键获取标准 UUID（account.id） | chatgc007ai.chat</title>
+<meta name="description" content="免费 ChatGPT UID 在线提取工具：粘贴 Session 内容或拖入 TXT、DOCX、JSON、HTML 文件，一键提取标准 36 位 UUID（account.id），并自动核对邮箱（Gmail 提醒）与当前套餐状态。纯浏览器本地解析，绝不上传。">
+<link rel="canonical" href="https://www.chatgc007ai.chat/uid">
+<meta property="og:type" content="website"><meta property="og:site_name" content="chatgc007ai.chat">
+<meta property="og:title" content="ChatGPT UID 在线提取工具：从 Session 一键获取标准 UUID">
+<meta property="og:description" content="粘贴 Session 或拖入文件，一键提取 ChatGPT 账号标准 UID（account.id），自动核对邮箱与套餐状态。纯本地解析不上传。">
+<meta property="og:url" content="https://www.chatgc007ai.chat/uid">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🔑</text></svg>">
+
+
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"ChatGPT UID 在线提取工具","url":"https://www.chatgc007ai.chat/uid","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","inLanguage":"zh-CN","offers":{"@type":"Offer","price":"0","priceCurrency":"CNY"},"description":"在浏览器本地从 ChatGPT Session JSON 或 TXT、DOCX、HTML 文件中一键提取标准 36 位 UUID（account.id），并核对邮箱与当前套餐状态，不上传任何数据。"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"ChatGPT 的账号 UID（标准 UUID）是什么？和 user-xxx 一样吗？","acceptedAnswer":{"@type":"Answer","text":"不一样。自助充值页要求的完整 UID 是 36 位标准 UUID（格式为 XXXXXXXX-XXXX-XXXX-XXXX-XXXXXXXXXXXX），对应 ChatGPT Session JSON 中的 account.id 字段；而不是 user- 开头的 user.id。"}},
+{"@type":"Question","name":"ChatGPT 的 Session 在哪里获取？","acceptedAnswer":{"@type":"Answer","text":"先在浏览器登录 https://chatgpt.com，保持登录状态后在同一个浏览器地址栏打开 https://chatgpt.com/api/auth/session，全选复制页面里的整段文字（或保存为文件），粘贴/拖入本工具即可提取。"}},
+{"@type":"Question","name":"把 Session 粘贴到这里安全吗？会被上传吗？","acceptedAnswer":{"@type":"Answer","text":"不会上传。本工具所有解析和解压逻辑全部在你自己的浏览器本地完成，断开网络也能正常提取，页面不向任何服务器发送你的 Session 或文件内容。用完点「清空」或关闭页面即可。"}},
+{"@type":"Question","name":"支持哪些文件格式？","acceptedAnswer":{"@type":"Answer","text":"支持直接粘贴文本，也支持拖入或选择 TXT、JSON、DOCX（Word 文档）、HTML（网页另存为）、RTF、MD 文件，并自动兼容 Windows GBK/UTF-16 编码与 HTML 转义字符。"}},
+{"@type":"Question","name":"为什么 Gmail 邮箱建议用 UID 方式？","acceptedAnswer":{"@type":"Answer","text":"部分自助兑换通道对 @gmail.com 邮箱使用整段 Session 容易出现不到账或校验失败，改用账号标准 UID（account.id）提交更稳定。提交前请一并核对当前套餐是否为 free，避免已有订阅重复提交。"}}
+]}</script>
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.75;color:#172033;background:#f5f7fa}a{color:#155eef;text-underline-offset:3px}.topbar{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);border-bottom:1px solid #e2e8f0;backdrop-filter:blur(12px)}.topbar-inner{max-width:1120px;margin:auto;padding:13px 20px;display:flex;align-items:center;justify-content:space-between;gap:18px}.brand{font-weight:800;color:#0f172a;text-decoration:none}.nav{display:flex;flex-wrap:wrap;gap:16px;font-size:.93rem}.nav a{color:#475569;text-decoration:none}.hero{background:#123b52;color:#fff;border-bottom:6px solid #10b981}.hero-inner{max-width:1120px;margin:auto;padding:54px 20px 44px;display:grid;grid-template-columns:minmax(0,1.42fr) minmax(270px,.58fr);gap:34px;align-items:end}.eyebrow{display:inline-block;margin-bottom:13px;color:#99f6e4;font-size:.9rem;font-weight:700}.hero h1{margin:0 0 16px;font-size:clamp(2rem,5vw,3.65rem);line-height:1.12;letter-spacing:0}.lead{margin:0;color:#dbeafe;font-size:1.08rem;max-width:760px}.answer-box{border:1px solid rgba(255,255,255,.24);border-radius:8px;padding:18px;background:#0d3044}.answer-box strong{display:block;margin-bottom:7px;color:#fff}.answer-box p{margin:0;color:#d7e8ef}.article-cta-wrap{max-width:1120px;margin:18px auto 0;padding:0 20px 0 296px}.article-commerce-cta{border:1px solid #0f766e;border-radius:8px;padding:24px 28px;background:#ecfdf5;box-shadow:0 12px 28px rgba(15,23,42,.05)}.article-commerce-cta h2{margin:0 0 10px;color:#0f172a;font-size:1.45rem;line-height:1.3}.article-commerce-cta p{margin:0;color:#24444b}.article-copy-wechat{border:0;cursor:pointer;font:inherit}.article .article-cta-soft{padding:16px 20px;background:#ecfdf5;border-color:#99d8c6}.article-cta-soft p{margin:0}.article-cta-soft .article-copy-wechat{min-height:auto;padding:0;background:none;color:#155eef;text-decoration:underline;font-weight:700;vertical-align:baseline}.meta{max-width:1120px;margin:auto;padding:15px 20px;color:#64748b;font-size:.9rem}.meta a{font-weight:700}.content-shell{max-width:1120px;margin:auto;padding:0 20px 72px;display:grid;grid-template-columns:250px minmax(0,1fr);gap:26px;align-items:start}.toc{position:sticky;top:74px;background:#fff;border:1px solid #e2e8f0;border-radius:8px;padding:18px}.toc strong{display:block;margin-bottom:8px;color:#0f172a}.toc a{display:block;padding:7px 0;color:#475569;text-decoration:none;font-size:.94rem}.article{display:grid;gap:18px;min-width:0}.article section{background:#fff;border:1px solid #e2e8f0;border-radius:8px;padding:28px;box-shadow:0 12px 28px rgba(15,23,42,.05);min-width:0}.article h2{margin:0 0 14px;color:#0f172a;font-size:1.55rem;line-height:1.3;letter-spacing:0}.article h3{margin:22px 0 8px;color:#0f172a;font-size:1.08rem;letter-spacing:0}.article p{margin:0 0 13px}.article ul,.article ol{margin:0;padding-left:22px}.article li{margin:8px 0}.table-wrap{overflow-x:auto;border:1px solid #e2e8f0;border-radius:8px}table{width:100%;min-width:720px;border-collapse:collapse}th,td{padding:14px 15px;border-bottom:1px solid #e2e8f0;text-align:left;vertical-align:top}th{background:#f8fafc;color:#0f172a}tr:last-child td{border-bottom:0}.callout{margin:16px 0 0;padding:16px 18px;border-left:4px solid #0f766e;border-radius:8px;background:#ecfdf5}.warning{margin:16px 0 0;padding:16px 18px;border-left:4px solid #ea580c;border-radius:8px;background:#fff7ed}.decision-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}.decision{border:1px solid #dbe3ec;border-radius:8px;padding:16px;background:#fbfdff}.decision strong{display:block;margin-bottom:6px;color:#0f172a}.faq-item+.faq-item{border-top:1px solid #e2e8f0;margin-top:18px;padding-top:18px}.cta{background:#102f43!important;color:#fff!important;border-color:#102f43!important}.cta h2{color:#fff}.cta p{color:#dbeafe}.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}.button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 16px;border-radius:8px;background:#10b981;color:#062c25;text-decoration:none;font-weight:800}.button.secondary{background:#fff;color:#123b52}.related-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.related-links a{display:block;border:1px solid #dbe3ec;border-radius:8px;padding:12px 14px;text-decoration:none;background:#fbfdff}.sources{font-size:.93rem;color:#526071}.sources a{overflow-wrap:anywhere}footer{text-align:center;color:#64748b;padding:22px 20px 42px}.disclaimer{max-width:900px;margin:0 auto;font-size:.86rem}@media(max-width:860px){.hero-inner,.content-shell{grid-template-columns:1fr}.toc{position:static}.hero-inner{padding-top:42px}.article-cta-wrap{padding-left:20px}.decision-grid,.related-links{grid-template-columns:1fr}}@media(max-width:580px){.topbar-inner{align-items:flex-start;flex-direction:column}.nav{gap:10px 14px}.hero h1{font-size:2.15rem}.article-cta-wrap{padding-left:14px;padding-right:14px}.article-commerce-cta{padding:21px}.article-commerce-cta .actions{display:grid}.article-commerce-cta .button{width:100%;min-width:0;white-space:normal;text-align:center}.article section{padding:21px}.meta{font-size:.84rem}.content-shell{padding-left:14px;padding-right:14px}}
+
+
+.tool-wrap{max-width:760px;margin:0 auto;padding:0 16px}
+.tool{background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:20px 18px;margin:-26px 0 18px;position:relative;box-shadow:0 8px 24px rgba(15,23,42,.08)}
+.tool h2{margin:0 0 4px;font-size:1.25rem}
+.tool .hint{margin:0 0 12px;color:#64748b;font-size:.95rem}
+.drop-zone{border:2px dashed #94a3b8;border-radius:12px;background:#f8fafc;padding:10px;transition:.15s}
+.drop-zone.dragover{border-color:#10b981;background:#ecfdf5}
+.tool textarea{width:100%;min-height:112px;border:0;outline:none;padding:4px;font-size:14px;font-family:ui-monospace,Menlo,Consolas,monospace;resize:vertical;background:transparent;color:#172033;line-height:1.5}
+.bar-actions{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-top:12px}
+.btn-group{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.tbtn,.file-label{appearance:none;border:0;border-radius:10px;padding:10px 15px;font-size:14px;font-weight:700;cursor:pointer;min-height:42px;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.tbtn.main{background:#10b981;color:#fff;width:100%;font-size:17px;min-height:50px;margin-top:12px}
+.tbtn.ghost,.file-label{background:#eef2f7;color:#172033}
+.tbtn.dark{background:#123b52;color:#fff}
+.tbtn.done{background:#10b981;color:#fff}
+input[type=file]{display:none}
+.opt{display:inline-flex;align-items:center;gap:7px;font-size:.9rem;color:#334155;cursor:pointer;user-select:none}
+.opt input{width:18px;height:18px}
+.tmsg{display:none;margin-top:12px;padding:11px 13px;border-radius:10px;font-size:.92rem;line-height:1.55}
+.tmsg.err{display:block;background:#fef2f2;color:#b91c1c;border:1px solid #fecaca}
+.tmsg.warn{display:block;background:#fffbeb;color:#b45309;border:1px solid #fde68a}
+.tmsg.ok{display:block;background:#ecfdf5;color:#065f46;border:1px solid #a7f3d0}
+.result{display:none;margin-top:14px;border:2px solid #10b981;background:#f0fdf9;border-radius:14px;padding:16px}
+.result.show{display:block}
+.result .lab{font-size:.85rem;color:#047857;font-weight:700}
+.urow{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:6px}
+.uid-text{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:20px;font-weight:800;color:#064e3b;word-break:break-all;line-height:1.3}
+.meta-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin-top:14px}
+.meta-card{background:#fff;border:1px solid #d1fae5;border-radius:10px;padding:10px 12px}
+.meta-k{font-size:12px;color:#64748b;margin-bottom:2px}
+.meta-v{font-size:14px;font-weight:700;color:#0f172a;word-break:break-all}
+.tag{display:inline-block;font-size:11px;padding:2px 7px;border-radius:999px;margin-left:6px;vertical-align:middle;font-weight:700}
+.tag.ok{background:#ecfdf5;color:#047857}
+.tag.warn{background:#fffbeb;color:#b45309}
+.tag.err{background:#fef2f2;color:#b91c1c}
+.priv{font-size:.85rem;color:#64748b;margin:12px 0 0}
+.seo{max-width:760px;margin:0 auto;padding:0 16px 10px}
+.seo section{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:18px;margin:16px 0}
+.seo h2{margin:0 0 8px;font-size:1.2rem}
+.seo ol,.seo ul{padding-left:22px;margin:6px 0}
+.seo details{border-top:1px solid #f1f5f9;padding:10px 0}
+.seo details summary{cursor:pointer;font-weight:700}
+.cta{background:#123b52;color:#fff;border-radius:12px;padding:18px;margin:16px 0 30px}
+.cta a{color:#99f6e4;font-weight:700}
+.cta p{margin:6px 0;color:#d7e8ef}
+.ad-card{background:linear-gradient(135deg,#0f2f46 0%,#124e5b 100%);color:#fff;border-radius:14px;padding:18px 20px;margin:0 0 18px;box-shadow:0 8px 24px rgba(15,23,42,.12)}
+.ad-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+.ad-badge{display:inline-block;background:rgba(16,185,129,.22);border:1px solid rgba(110,231,183,.45);color:#a7f3d0;font-size:12px;font-weight:700;padding:2px 9px;border-radius:999px}
+.ad-card h2{margin:0;font-size:1.12rem;color:#fff}
+.ad-card p{margin:6px 0 12px;color:#dbeafe;font-size:.92rem;line-height:1.55}
+.ad-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.ad-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:42px;padding:9px 15px;border-radius:10px;font-size:14px;font-weight:700;text-decoration:none;cursor:pointer;border:0;white-space:nowrap}
+.ad-btn.primary{background:#10b981;color:#fff}
+.ad-btn.primary:hover{background:#059669}
+.ad-btn.gold{background:#f59e0b;color:#111827}
+.ad-btn.gold:hover{background:#d97706}
+.ad-btn.wx{background:#fff;color:#0f172a}
+.ad-btn.wx:hover{background:#f1f5f9}
+.ad-note{margin:8px 0 0;font-size:12px;color:#cbd5e1}
+@media (max-width:640px){.hero-inner{display:block}.hero .answer-box{display:none}.uid-text{font-size:16px}.nav a:not(:first-child){display:none}.ad-btn{flex:1 1 auto}}
+</style>
+</head><body>
+<header class="topbar"><div class="topbar-inner"><a class="brand" href="https://www.chatgc007ai.chat/">chatgc007ai.chat</a><nav class="nav" aria-label="站内导航"><a href="https://www.chatgc007ai.chat/">首页</a><a href="https://www.chatgc007ai.chat/#products">全部产品</a><a href="https://www.chatgc007ai.chat/coupon-draw/">优惠券抽奖</a></nav></div></header>
+<div class="hero"><div class="hero-inner"><div><span class="eyebrow">免费工具 · 纯本地解析 · 不上传</span><h1>ChatGPT UID 在线提取工具</h1><p class="lead">把 ChatGPT Session 内容粘贴进来，或直接拖入 TXT / DOCX / JSON / HTML 文件，一键提取标准 36 位 UUID（<code>account.id</code>），并自动核对邮箱与当前套餐状态。</p></div><aside class="answer-box"><strong>一句话用法</strong><p>浏览器登录 ChatGPT → 打开 <code>chatgpt.com/api/auth/session</code> 全选复制 → 粘贴到下面 → 自动提取并复制 UID。</p></aside></div></div>
+
+<div class="tool-wrap">
+<div class="tool" id="tool">
+  <h2>粘贴 Session 或拖入文件</h2>
+  <p class="hint">支持：整段 <code>/api/auth/session</code> 文本、残缺 JSON、以及 <code>.txt</code> / <code>.docx</code> / <code>.json</code> / <code>.html</code> / <code>.rtf</code> 文件。</p>
+  <div class="drop-zone" id="dropZone">
+    <textarea id="raw" placeholder="粘贴 Session 内容到这里，或直接把文件拖进这个虚线框里…" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea>
+  </div>
+  <div class="bar-actions">
+    <div class="btn-group">
+      <label class="file-label" for="fileInput">选择文件</label>
+      <input type="file" id="fileInput">
+      <button class="tbtn ghost" type="button" id="pasteBtn">从剪贴板粘贴</button>
+      <button class="tbtn ghost" type="button" id="clearBtn">清空</button>
+    </div>
+    <label class="opt"><input type="checkbox" id="autoCopy" checked> 提取后自动复制 UID</label>
+  </div>
+  <button class="tbtn main" type="button" id="go">提取账号 UID</button>
+
+  <div id="alerts"></div>
+
+  <div class="result" id="result">
+    <div class="lab">账号标准 UID（account.id / 36 位 UUID）</div>
+    <div class="urow">
+      <div class="uid-text" id="uidValue">—</div>
+      <button class="tbtn dark" type="button" id="copyBtn">复制 UID</button>
+    </div>
+    <div class="meta-grid" id="metaGrid"></div>
+  </div>
+
+  <p class="priv">🔒 所有解析与文件读取全部在你的浏览器本地完成（断网可用），Session 内容不会上传到任何服务器。</p>
+</div>
+
+<aside class="ad-card" aria-label="ChatGPT Plus 充值服务推荐">
+  <div class="ad-head">
+    <h2>ChatGPT Plus 个人号直充｜无需密码和验证码</h2>
+    <span class="ad-badge">chatgc007ai.chat 官方渠道</span>
+  </div>
+  <p>标准订阅 30 天 <b>¥220</b>（7 天质保）｜安心订阅 30 天 <b>¥300</b>（30 天质保，免费补单）。自己懒得折腾、续费翻车，或同行/批量咨询，直接点下面下单或加客服微信。</p>
+  <div class="ad-actions">
+    <a class="ad-btn primary" href="https://qfcc99.com/shop/TT7EASV0" data-conversion-event="store_click" data-product="chatgpt-plus" data-placement="uid-tool" rel="noopener nofollow">Plus 标准订阅 ¥220 下单</a>
+    <a class="ad-btn gold" href="https://qfcc99.com/shop/TT7EASV0" data-conversion-event="store_click" data-product="chatgpt-plus" data-placement="uid-tool" rel="noopener nofollow">Plus 安心订阅 ¥300 下单</a>
+    <button class="ad-btn wx" type="button" data-copy-text="wd6873z" data-conversion-event="contact_intent" data-product="chatgpt-plus" data-placement="uid-tool">复制客服微信 wd6873z</button>
+  </div>
+  <p class="ad-note" data-copy-status role="status">客服 24 小时在线｜<a href="https://www.chatgc007ai.chat/" style="color:#99f6e4">查看套餐详情与售后说明 →</a></p>
+</aside>
+</div>
+
+<div class="seo">
+<section id="how"><h2>怎么获取 ChatGPT 的 Session 并提取 UID：3 步</h2><ol>
+<li>在电脑或手机浏览器登录你的 ChatGPT 账号：<a href="https://chatgpt.com" target="_blank" rel="noopener noreferrer">https://chatgpt.com</a>。</li>
+<li>保持登录状态，在同一个浏览器地址栏直接打开：<code>https://chatgpt.com/api/auth/session</code>，页面会出现一段英文 JSON 代码。</li>
+<li>全选复制页面里的文字（或另存为文件），粘贴/拖入上方输入框，即可一键提取 36 位标准 UID（<code>account.id</code>）。</li>
+</ol></section>
+
+<section id="diff"><h2>账号 UID（标准 UUID）和 <code>user-xxx</code> 有什么区别？</h2>
+<ul>
+<li><strong>账号标准 UID（<code>account.id</code>）</strong>：格式为 <code>XXXXXXXX-XXXX-XXXX-XXXX-XXXXXXXXXXXX</code>（36 位，含 4 个短横线），自助兑换页要求填“完整 UID / 标准 UUID”时，填的就是这一串。</li>
+<li><strong><code>user.id</code>（<code>user-xxx</code>）</strong>：以 <code>user-</code> 开头，不是标准 UUID 格式，填进 UID 输入框会提示格式错误。</li>
+<li><strong>不要直接填整段 JSON</strong>：切到 UID 兑换模式时，只填提取出来的 36 位 UID，不要把整段 Session 粘进去。</li>
+</ul></section>
+
+<section id="faq"><h2>常见问题</h2>
+<details><summary>把 Session 粘到这个网页安全吗？</summary><p>安全。本页是纯前端静态工具，解析 JSON、解码 JWT 和解压 DOCX 全都在你自己的浏览器本地运行，不发任何网络请求，也不会保存或上传你的 Session。提取完点「清空」或直接关闭标签页即可。</p></details>
+<details><summary>为什么 Gmail 邮箱建议改用 UID 方式？</summary><p>部分自助充值通道针对 <code>@gmail.com</code> 邮箱使用整段 Session 提交时容易出现不到账情况，改用标准 UID（<code>account.id</code>）提交更稳妥。本工具识别到 Gmail 邮箱时会自动提示。</p></details>
+<details><summary>为什么提示“当前套餐非 free”？</summary><p>如果你的账号目前已经是 <code>plus</code>、<code>pro</code> 或其他有效订阅状态，直接叠加充值可能失败或无法到账。本工具会顺手读取 Session 中的 <code>planType</code> 和欠费状态，提交前先核对清楚可以少踩坑。</p></details>
+<details><summary>支持拖入 Word 文档或手机另存为的文件吗？</summary><p>支持。可以直接拖入 <code>.txt</code>、<code>.json</code>、<code>.docx</code>、<code>.html</code>、<code>.rtf</code>、<code>.md</code> 文件，自动兼容 Windows 记事本编码与网页另存为产生的转义字符。如果是纯图片截图，请先识别文字后再粘贴。</p></details>
+</section>
+
+<div class="cta"><strong>嫌自己折腾麻烦，想稳稳用上 ChatGPT Plus？</strong><p>在 chatgc007ai.chat 直接升级<b>你自己的账号</b>，标准订阅 30 天 ¥220（7 天质保）/ 安心订阅 30 天 ¥300（30 天质保），售后有问题有人管。</p><p><a href="https://qfcc99.com/shop/TT7EASV0" data-conversion-event="store_click" data-product="chatgpt-plus" data-placement="uid-bottom" rel="noopener nofollow">直达 ¥220 下单 →</a>　<a href="https://www.chatgc007ai.chat/">套餐对比与说明</a>　<a href="https://www.chatgc007ai.chat/coupon-draw/">优惠券抽奖</a>　<a href="https://www.chatgc007ai.chat/">客服微信 wd6873z</a></p></div>
+</div>
+
+<footer><p>© 2026 chatgc007ai.chat｜客服微信 wd6873z｜QQ客服 1990461419</p><p class="disclaimer">本站为独立的 AI 会员购买与使用指南网站，与 OpenAI、Anthropic 或 Google 无隶属关系。</p></footer>
+
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+  var currentUid = '';
+
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+
+  function copy(t, btn) {
+    if (!t) return;
+    var ok = function () {
+      if (!btn) return;
+      var o = btn.textContent;
+      btn.classList.add('done');
+      btn.textContent = '已复制 ✓';
+      setTimeout(function () { btn.classList.remove('done'); btn.textContent = o; }, 1600);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(t).then(ok, function () { fb(t); ok(); });
+    } else { fb(t); ok(); }
+  }
+  function fb(t) {
+    var a = document.createElement('textarea');
+    a.value = t; a.style.position = 'fixed'; a.style.opacity = '0';
+    document.body.appendChild(a); a.select();
+    try { document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(a);
+  }
+
+  function decodeJwtPayload(token) {
+    try {
+      var parts = String(token || '').split('.');
+      if (parts.length < 2) return null;
+      var b64 = parts[1].replace(/-/g, '+').replace(/_/g, '/');
+      while (b64.length % 4) b64 += '=';
+      var bin = atob(b64);
+      var bytes = new Uint8Array(bin.length);
+      for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      return JSON.parse(new TextDecoder('utf-8').decode(bytes));
+    } catch (e) { return null; }
+  }
+
+  function normalizeRaw(raw) {
+    var s = String(raw || '').trim();
+    if (!s) return '';
+    if (s.indexOf('&quot;') !== -1 || s.indexOf('&#34;') !== -1) {
+      s = s.replace(/&quot;|&#34;/g, '"').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>');
+    }
+    if (s.indexOf('"account"') === -1 && s.indexOf('\\"account\\"') !== -1) {
+      s = s.replace(/\\"/g, '"');
+    }
+    return s.replace(/[“”]/g, '"');
+  }
+
+  function parseSession(raw) {
+    var text = normalizeRaw(raw);
+    if (!text) return null;
+    var obj = null;
+    try { obj = JSON.parse(text); } catch (e) {
+      var st = text.indexOf('{'), ed = text.lastIndexOf('}');
+      if (st !== -1 && ed > st) { try { obj = JSON.parse(text.slice(st, ed + 1)); } catch (e2) {} }
+    }
+    var uid = '', source = '', email = '', planType = '', structure = '', isDelinquent = null, userId = '', expires = '';
+    if (obj && typeof obj === 'object') {
+      if (obj.account && typeof obj.account.id === 'string' && UUID_RE.test(obj.account.id)) {
+        uid = obj.account.id; source = 'account.id';
+      }
+      if (obj.account) {
+        planType = obj.account.planType || '';
+        structure = obj.account.structure || '';
+        if (typeof obj.account.isDelinquent === 'boolean') isDelinquent = obj.account.isDelinquent;
+      }
+      if (obj.user) { email = obj.user.email || ''; userId = obj.user.id || ''; }
+      if (obj.expires) expires = obj.expires;
+      if (typeof obj.accessToken === 'string') {
+        var jwt = decodeJwtPayload(obj.accessToken);
+        var auth = jwt && jwt['https://api.openai.com/auth'];
+        var profile = jwt && jwt['https://api.openai.com/profile'];
+        if (!uid && auth && typeof auth.chatgpt_account_id === 'string' && UUID_RE.test(auth.chatgpt_account_id)) {
+          uid = auth.chatgpt_account_id; source = 'accessToken (chatgpt_account_id)';
+        }
+        if (!email && profile && profile.email) email = profile.email;
+        if (!planType && auth && auth.chatgpt_plan_type) planType = auth.chatgpt_plan_type;
+        if (!userId && auth && auth.chatgpt_user_id) userId = auth.chatgpt_user_id;
+      }
+    }
+    if (!uid) {
+      var mAcc = text.match(/"account"\s*:\s*\{[^}]*"id"\s*:\s*"([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})"/i);
+      if (mAcc) { uid = mAcc[1]; source = '正则提取 account.id'; }
+    }
+    if (!uid) {
+      var mJwt = text.match(/eyJ[A-Za-z0-9_-]+\.eyJ[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+/);
+      if (mJwt) {
+        var jwt2 = decodeJwtPayload(mJwt[0]);
+        var auth2 = jwt2 && jwt2['https://api.openai.com/auth'];
+        var profile2 = jwt2 && jwt2['https://api.openai.com/profile'];
+        if (auth2 && typeof auth2.chatgpt_account_id === 'string' && UUID_RE.test(auth2.chatgpt_account_id)) {
+          uid = auth2.chatgpt_account_id; source = 'JWT 兜底提取';
+        }
+        if (!email && profile2 && profile2.email) email = profile2.email;
+        if (!planType && auth2 && auth2.chatgpt_plan_type) planType = auth2.chatgpt_plan_type;
+        if (!userId && auth2 && auth2.chatgpt_user_id) userId = auth2.chatgpt_user_id;
+      }
+    }
+    if (!email) { var mE = text.match(/"email"\s*:\s*"([^"]+)"/); if (mE) email = mE[1]; }
+    if (!planType) { var mP = text.match(/"planType"\s*:\s*"([^"]+)"/); if (mP) planType = mP[1]; }
+    return { uid: uid, source: source, email: email, planType: planType, structure: structure, isDelinquent: isDelinquent, userId: userId, expires: expires };
+  }
+
+  function render(res, shouldAutoCopy) {
+    var alertsEl = $('alerts'), resEl = $('result'), gridEl = $('metaGrid');
+    alertsEl.innerHTML = '';
+    if (!res) { resEl.classList.remove('show'); currentUid = ''; return; }
+    if (!res.uid) {
+      resEl.classList.remove('show'); currentUid = '';
+      alertsEl.innerHTML = '<div class="tmsg err">没找到有效的账号 UID（36 位标准 UUID）。请确认复制的是完整的 <code>chatgpt.com/api/auth/session</code> 内容。</div>';
+      return;
+    }
+    currentUid = res.uid;
+    $('uidValue').textContent = res.uid;
+    resEl.classList.add('show');
+
+    var msgs = [];
+    var planLower = (res.planType || '').toLowerCase();
+    if (planLower && planLower !== 'free') {
+      msgs.push('<div class="tmsg err">⚠️ 注意：该账号当前套餐为 <b>' + esc(res.planType) + '</b>（非 free），请先确认是否已有有效订阅，避免重复充值。</div>');
+    }
+    if (res.isDelinquent === true) {
+      msgs.push('<div class="tmsg err">⚠️ 注意：该账号存在欠费标记（isDelinquent = true），请谨慎提交。</div>');
+    }
+    if (res.email && res.email.toLowerCase().endsWith('@gmail.com')) {
+      msgs.push('<div class="tmsg warn">📧 检测到 Gmail 邮箱：建议在自助充值页选择 <b>UID 方式</b>，直接填入上方 36 位 UUID。</div>');
+    }
+    if (!msgs.length) {
+      msgs.push('<div class="tmsg ok">✅ 已提取标准 UID，账号当前状态正常，可直接复制去提交。</div>');
+    }
+    alertsEl.innerHTML = msgs.join('');
+
+    var planTag = planLower === 'free' ? '<span class="tag ok">可充</span>' : (planLower ? '<span class="tag err">已有订阅</span>' : '');
+    var emailTag = res.email && res.email.toLowerCase().endsWith('@gmail.com') ? '<span class="tag warn">Gmail</span>' : '';
+    var items = [
+      { k: '账号邮箱', v: res.email ? esc(res.email) + emailTag : '—' },
+      { k: '当前套餐 (planType)', v: res.planType ? esc(res.planType) + planTag : '—' },
+      { k: '账号类型 / 欠费', v: esc(res.structure || '—') + ' / ' + (res.isDelinquent === null ? '—' : (res.isDelinquent ? '有欠费' : '正常')) },
+      { k: '提取来源', v: esc(res.source || '—') },
+      { k: 'User ID（仅供参考）', v: esc(res.userId || '—') },
+      { k: 'Session 过期时间', v: res.expires ? esc(res.expires.replace('T', ' ').slice(0, 19) + ' UTC') : '—' }
+    ];
+    gridEl.innerHTML = items.map(function (it) {
+      return '<div class="meta-card"><div class="meta-k">' + it.k + '</div><div class="meta-v">' + it.v + '</div></div>';
+    }).join('');
+
+    if (shouldAutoCopy && $('autoCopy').checked) copy(res.uid, $('copyBtn'));
+  }
+
+  function run(shouldAutoCopy) {
+    var val = $('raw').value;
+    if (!val.trim()) {
+      $('result').classList.remove('show');
+      $('alerts').innerHTML = '<div class="tmsg err">输入框是空的。先复制 Session 内容粘贴进来，或直接拖入文件。</div>';
+      return;
+    }
+    render(parseSession(val), shouldAutoCopy !== false);
+  }
+
+  async function extractTextFromZip(buf) {
+    var view = new DataView(buf), u8 = new Uint8Array(buf);
+    if (u8.length < 22 || u8[0] !== 0x50 || u8[1] !== 0x4b) return null;
+    var eocd = -1;
+    for (var i = u8.length - 22; i >= Math.max(0, u8.length - 65557); i--) {
+      if (view.getUint32(i, true) === 0x06054b50) { eocd = i; break; }
+    }
+    if (eocd === -1) return null;
+    var cdSize = view.getUint32(eocd + 12, true), cdOffset = view.getUint32(eocd + 16, true);
+    var decoder = new TextDecoder('utf-8'), texts = [], ptr = cdOffset, cdEnd = cdOffset + cdSize;
+    while (ptr + 46 <= cdEnd) {
+      if (view.getUint32(ptr, true) !== 0x02014b50) break;
+      var compMethod = view.getUint16(ptr + 10, true), compSize = view.getUint32(ptr + 20, true);
+      var nameLen = view.getUint16(ptr + 28, true), extraLen = view.getUint16(ptr + 30, true), commentLen = view.getUint16(ptr + 32, true);
+      var lhOffset = view.getUint32(ptr + 42, true);
+      var name = decoder.decode(u8.subarray(ptr + 46, ptr + 46 + nameLen));
+      ptr += 46 + nameLen + extraLen + commentLen;
+      if (!/(document\.xml|content\.xml|\.txt|\.json)$/i.test(name)) continue;
+      var lhNameLen = view.getUint16(lhOffset + 26, true), lhExtraLen = view.getUint16(lhOffset + 28, true);
+      var rawSlice = u8.subarray(lhOffset + 30 + lhNameLen + lhExtraLen, lhOffset + 30 + lhNameLen + lhExtraLen + compSize);
+      var contentStr = '';
+      if (compMethod === 0) contentStr = decoder.decode(rawSlice);
+      else if (compMethod === 8 && typeof DecompressionStream !== 'undefined') {
+        try {
+          var ds = new DecompressionStream('deflate-raw'), w = ds.writable.getWriter();
+          w.write(rawSlice); w.close();
+          contentStr = decoder.decode(await new Response(ds.readable).arrayBuffer());
+        } catch (e) {}
+      }
+      if (contentStr) texts.push(name.endsWith('.xml') ? contentStr.replace(/<[^>]+>/g, '') : contentStr);
+    }
+    return texts.length ? texts.join('\n') : null;
+  }
+
+  function decodeBufferBestEffort(buf) {
+    var u8 = new Uint8Array(buf);
+    if (u8.length >= 2 && u8[0] === 0xff && u8[1] === 0xfe) return new TextDecoder('utf-16le').decode(buf);
+    if (u8.length >= 2 && u8[0] === 0xfe && u8[1] === 0xff) return new TextDecoder('utf-16be').decode(buf);
+    var utf8 = new TextDecoder('utf-8', { fatal: false }).decode(buf);
+    if ((parseSession(utf8) || {}).uid) return utf8;
+    try { var u16 = new TextDecoder('utf-16le').decode(buf); if ((parseSession(u16) || {}).uid) return u16; } catch (e) {}
+    try { var gbk = new TextDecoder('gb18030').decode(buf); if ((parseSession(gbk) || {}).uid) return gbk; } catch (e) {}
+    return utf8;
+  }
+
+  async function readFile(file) {
+    if (!file) return;
+    try {
+      var buf = await file.arrayBuffer(), u8 = new Uint8Array(buf), text = '';
+      if (u8.length >= 2 && u8[0] === 0x50 && u8[1] === 0x4b) {
+        var zipText = await extractTextFromZip(buf);
+        if (zipText) text = zipText;
+      }
+      if (!text) text = decodeBufferBestEffort(buf);
+      $('raw').value = text;
+      render(parseSession(text), true);
+    } catch (e) {
+      $('result').classList.remove('show');
+      $('alerts').innerHTML = '<div class="tmsg err">读取文件失败，请打开文件复制文字后直接粘贴到输入框。</div>';
+    }
+  }
+
+  $('go').onclick = function () { run(true); };
+  $('copyBtn').onclick = function () { copy(currentUid, this); };
+  $('clearBtn').onclick = function () { $('raw').value = ''; $('alerts').innerHTML = ''; $('result').classList.remove('show'); currentUid = ''; $('raw').focus(); };
+  $('pasteBtn').onclick = function () {
+    if (navigator.clipboard && navigator.clipboard.readText) {
+      navigator.clipboard.readText().then(function (t) { $('raw').value = t; run(true); }, function () {
+        $('alerts').innerHTML = '<div class="tmsg warn">浏览器未授予剪贴板读取权限，请在输入框里直接粘贴（Command+V / Ctrl+V）。</div>';
+        $('raw').focus();
+      });
+    } else { $('raw').focus(); }
+  };
+  $('raw').addEventListener('paste', function () { setTimeout(function () { run(true); }, 50); });
+  $('raw').addEventListener('input', function () { if ($('raw').value.trim()) render(parseSession($('raw').value), false); else render(null, false); });
+  $('fileInput').addEventListener('change', function (e) { readFile(e.target.files[0]); e.target.value = ''; });
+
+  var dz = $('dropZone');
+  ['dragenter', 'dragover'].forEach(function (ev) { dz.addEventListener(ev, function (e) { e.preventDefault(); dz.classList.add('dragover'); }); });
+  ['dragleave', 'drop'].forEach(function (ev) { dz.addEventListener(ev, function (e) { e.preventDefault(); dz.classList.remove('dragover'); }); });
+  // 微信复制按钮（替代原统计脚本功能）
+  document.querySelectorAll('[data-copy-text]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var t = btn.getAttribute('data-copy-text');
+      var st = document.querySelector('[data-copy-status]');
+      var done = function () {
+        if (st) {
+          var o = st.innerHTML;
+          st.innerHTML = '✅ 客服微信 <b>' + t + '</b> 已复制，打开微信粘贴添加好友';
+          setTimeout(function () { st.innerHTML = o; }, 3000);
+        }
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(t).then(done, function () { fb(t); done(); });
+      } else { fb(t); done(); }
+    });
+  });
+
+  dz.addEventListener('drop', function (e) {
+    var f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+    if (f) readFile(f);
+    else {
+      var t = e.dataTransfer && e.dataTransfer.getData('text/plain');
+      if (t) { $('raw').value = t; run(true); }
+    }
+  });
+})();
+</script>
+</body></html>
